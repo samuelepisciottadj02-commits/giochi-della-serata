@@ -52,7 +52,7 @@ start.dad=()=>{const l=giro();S.G={tm:1,ord:l,al:l,d:Object.fromEntries(l.map(i=
 const dop=()=>{const G=S.G,b=G.bid,T=dto(),r=[];if(!b){for(let q=1;q<=Math.max(2,Math.ceil(T/3));q++)for(let f=2;f<=6;f++)r.push([q,f]);}else{for(let f=b.f+1;f<=6;f++)r.push([b.q,f]);for(let q=b.q+1;q<=Math.min(T,b.q+3);q++)for(let f=2;f<=6;f++)r.push([q,f])}return r},dtx=b=>`${b.q} ${b.q==1?'dado':'dadi'} con il ${b.f}`;
 A.dav=()=>{const G=S.G;if(dl2().length<2){stage('end');tada()}else dtira()};
 const dseat=(f,c)=>{const G=S.G,t=S.G.d;return table((i,k)=>f(i),c).replace(/<em>Mazziere<\/em>/g,'')};
-const dst=(i,h,c)=>`<div class="posto ${c}"><b>${nm(i)}</b><div class="dadi">${h}</div><small>${S.G.d[i]?S.G.d[i]==1?'1 dado':S.G.d[i]+' dadi':'fuori'}</small></div>`;
+const dst=(i,h,c)=>`<div class="posto ${c}"><b>${emb(i)}${nm(i)}</b><div class="dadi">${h}</div><small>${S.G.d[i]?S.G.d[i]==1?'1 dado':S.G.d[i]+' dadi':'fuori'}</small></div>`;
 TV.dad={stay:1,v:{dic(){const G=S.G;return dseat(i=>dst(i,Array(G.d[i]).fill(dado(0)).join(''),i==G.k?'ora':''),`${G.bid?`${TX(nm(G.bid.i)+' dice')}<h2 class="big">${G.bid.q} × ${dado(G.bid.f,'gd')}</h2>`:TX('Nuovo giro, dadi tirati')}<h2 class="med">Tocca a ${nm(G.k)}</h2>${callU(G.k)}`)},
   sco(){const G=S.G;return dseat(i=>dst(i,(G.r[i]||[]).map(x=>dado(x,x==G.bid.f||x==1?'hit':'')).join(''),i==G.pe?'perde':''),`${TX(`${nm(G.bid.i)}: ${dtx(G.bid)}. ${nm(G.du)} dubita!`)}<h2 class="big">Sono ${G.co}</h2>${TX(`${nm(G.pe)} perde un dado`)}${B('dav',dl2().length<2?'E il vincitore è…':'Avanti','y go')}`)},
   end(){return mid(`${TX('Vince')}<h2 class="big">${nm(dl2()[0])}!</h2><div class="row">${B('again','Ancora','y go')}${B('home','Altro gioco','t')}</div>`)}},
